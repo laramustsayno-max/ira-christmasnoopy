@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 Christmas Surprise 🎄</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(#0f5132, #198754);
+      color: #fff;
+      text-align: center;
+      padding: 30px;
+      overflow-x: hidden;
+    }
+
+    /* Snow */
+    .snow {
+      position: fixed;
+      top: -10px;
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh); }
+    }
+
+    /* Snoopy Animation */
+    .snoopy {
+      position: relative;
+      width: 220px;
+      height: 200px;
+      margin: 0 auto 20px;
+      animation: bounce 2s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .head {
+      width: 180px;
+      height: 120px;
+      background: white;
+      border-radius: 60% 60% 50% 50%;
+      position: absolute;
+      top: 30px;
+      left: 20px;
+    }
+
+    .ear {
+      width: 70px;
+      height: 100px;
+      background: black;
+      border-radius: 50%;
+      position: absolute;
+      left: -30px;
+      top: 40px;
+      animation: earWiggle 1.5s infinite;
+    }
+
+    @keyframes earWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-10deg); }
+    }
+
+    .righteye {
+      width: 6px;
+      height: 6px;
+      background: black;
+      border-radius: 50%;
+      position: absolute;
+      right: 55px;
+      top: 55px;
+    }
+
+     .lefteye {
+      width: 6px;
+      height: 6px;
+      background: black;
+      border-radius: 50%;
+      position: absolute;
+      right: 40px;
+      top: 55px;
+    }
+
+    .nose {
+      width: 28px;
+      height: 20px;
+      background: black;
+      border-radius: 50%;
+      position: absolute;
+      right: 20px;
+      top: 70px;
+    }
+
+    .hat {
+      position: absolute;
+      top: 0;
+      left: 40px;
+      width: 100px;
+      height: 50px;
+      background: red;
+      border-radius: 50% 50% 0 0;
+      transform: rotate(-10deg);
+    }
+
+    .hat::after {
+      content: "";
+      position: absolute;
+      top: 45px;
+      left: -5px;
+      width: 110px;
+      height: 15px;
+      background: white;
+      border-radius: 10px;
+    }
+
+    .pom {
+      width: 18px;
+      height: 18px;
+      background: white;
+      border-radius: 50%;
+      position: absolute;
+      right: -10px;
+      top: 30px;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 16px;
+      padding: 25px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    input {
+      padding: 10px;
+      width: 80%;
+      border-radius: 8px;
+      border: none;
+      margin-top: 10px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background-color: #dc3545;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Snoopy Intro (Winter Outfit Inspired) -->
+  <div class="snoopy">
+    <!-- Winter Hat -->
+    <div class="hat-winter"></div>
+
+    <!-- Puffy Coat -->
+    <div class="coat">
+      <div class="arm"></div>
+    </div>
+
+    <!-- Head -->
+    <div class="head">
+      <div class="ear"></div>
+      <div class="righteye"></div>
+      <div class="lefteye"></div>
+      <div class="nose"></div>
+    </div>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="card" id="step1">
+    <h1>🎄 Christmas Checkpoint 🎄</h1>
+    <p><strong>Question 1:</strong> What month is Christmas celebrated?</p>
+    <input id="q1" placeholder="Your answer" />
+    <button onclick="checkQ1()">Submit</button>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="card hidden" id="step2">
+    <h1>☃️ Almost There!</h1>
+    <p><strong>Question 2:</strong> What color is Santa's suit?</p>
+    <input id="q2" placeholder="Your answer" />
+    <button onclick="checkQ2()">Submit</button>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="card hidden" id="step3">
+    <h1>🎁 Final Question 🎁</h1>
+    <p><strong>Question 3:</strong> Finish the line: Merry ____!</p>
+    <input id="q3" placeholder="Your answer" />
+    <button onclick="checkQ3()">Reveal Message</button>
+  </div>
+
+  <!-- Message -->
+  <div class="card hidden" id="message">
+    <h1>✨ Merry Christmas! ✨</h1>
+    <div id="customMessage"></div>
+
+  <script>
+    function checkQ1() {
+      if (q1.value.toLowerCase().includes('december')) {
+        step1.classList.add('hidden');
+        step2.classList.remove('hidden');
+      } else alert('Try again 🎅');
+    }
+
+    function checkQ2() {
+      if (q2.value.toLowerCase().includes('red')) {
+        step2.classList.add('hidden');
+        step3.classList.remove('hidden');
+      } else alert('Not quite ❄️');
+    }
+
+    function checkQ3() {
+      if (q3.value.toLowerCase().includes('christmas')) {
+        step3.classList.add('hidden');
+        message.classList.remove('hidden');
+      } else alert('So close 🎄');
+    }
+
+     document.getElementById("customMessage").innerHTML = `
+  <p><strong>Merry Christmas, Aera! 🎄</strong></p>
+
+  <p>
+    Sana you and your family ay nasalubong ang pasko nang masayang magkakasama! 🙂 
+    Making this as my Christmas gift na rin for you (broke as hell). 
+    Thank you for being someone na nakapag-remind sa akin na masaya pala kapag iniintay mo sumapit 
+    'yung December. It's never been a special month for me since birthday month ko ang special pa rin sa akin CHZ, 
+    but yeah, thank you always! Ikaw na lagi maaalala tuwing month na 'to.
+  </p>
+
+  <p>
+    Again, enjoy mo 'tong araw na ito with your loved ones at sana masulit mo 'yung pahinga mo ngayong break. ❤️
+  </p>
+`;
+
+    // Snow generation
+    for (let i = 0; i < 40; i++) {
+      const snow = document.createElement('div');
+      snow.className = 'snow';
+      snow.style.left = Math.random() * 100 + 'vw';
+      snow.style.animationDuration = 3 + Math.random() * 5 + 's';
+      document.body.appendChild(snow);
+    }
+  </script>
+
+</body>
+</html>
